@@ -2,6 +2,13 @@
 // com id novo e único, data, título, texto simples e comoUsar.
 window.ELEVA_NOVIDADES = [
   {
+    id: "dashboard-clientes-conteudos-2026-12-14",
+    data: "14/12/2026",
+    titulo: "Seu painel virou central da agência 📊",
+    texto: "Agora o painel abre com um resumo (clientes, conteúdos publicados, agendados e rascunhos) e a lista dos próximos conteúdos. Você cadastra seus clientes com segmento, WhatsApp, Instagram e observação, e organiza os conteúdos de cada um como rascunho, agendado ou publicado, com data prevista. Tem busca e filtro por cliente e status. Os itens marcados como “exemplo” são só para você ver como fica: pode editar ou excluir.",
+    comoUsar: "Em “Clientes”, cadastre quem você atende. Em “Conteúdos”, registre cada post com cliente, status e data — o resumo lá em cima se atualiza sozinho."
+  },
+  {
     id: "estetica-premium-2026-12-14",
     data: "14/12/2026",
     titulo: "Página mais alinhada e profissional",

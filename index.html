@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agência Eleva — Marketing Digital em João Pessoa</title>
+<meta name="description" content="Soluções criativas para facilitar sua rotina e elevar sua marca. Marketing digital, criação de conteúdo e gestão de redes sociais em João Pessoa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0b1e;--bg2:#171233;--card:#1d1842;--ink:#f5f3ff;--mut:#b9b3d9;--acc:#ffd23f;--acc2:#7c5cff;--line:rgba(255,255,255,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-padding-top:84px}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+h1,h2,h3,.logo{font-family:Sora,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(13,11,30,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:14px}
+.logo{font-weight:800;font-size:1.35rem;letter-spacing:.02em;color:var(--ink);text-decoration:none}
+.logo span{color:var(--acc)}
+.logo small{display:block;font-family:Inter;font-weight:500;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--mut)}
+.menu{display:flex;gap:22px}
+.menu a{color:var(--mut);text-decoration:none;font-size:.92rem;font-weight:500}
+.menu a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--acc);color:#1a1400;font-weight:700;padding:12px 22px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font-size:.95rem}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:9px 16px;font-size:.85rem}
+.hero{padding:150px 0 80px;background:radial-gradient(700px 420px at 85% -5%,rgba(124,92,255,.45),transparent 60%),radial-gradient(520px 340px at 0% 30%,rgba(255,210,63,.16),transparent 60%)}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.8rem;color:var(--mut);margin-bottom:20px}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.08;font-weight:800;max-width:15ch}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p{color:var(--mut);font-size:1.12rem;max-width:56ch;margin:22px 0 30px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+section{padding:76px 0}
+.sec-tag{color:var(--acc);font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:.75rem}
+h2{font-size:clamp(1.7rem,4vw,2.5rem);margin:10px 0 14px;line-height:1.15}
+.sub{color:var(--mut);max-width:62ch;margin-bottom:38px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
+.card .ico{font-size:1.7rem;margin-bottom:14px}
+.card h3{margin-bottom:8px;font-size:1.12rem}
+.card p{color:var(--mut);font-size:.95rem}
+#vitrine{background:var(--bg2)}
+.feed{max-width:560px;margin:0 auto;max-height:78vh;overflow-y:auto;overscroll-behavior:auto;touch-action:pan-y;padding:4px 2px 10px;scrollbar-width:thin}
+.post{background:var(--card);border:1px solid var(--line);border-radius:20px;margin-bottom:20px;overflow:hidden}
+.post-head{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--acc2),var(--acc));display:flex;align-items:center;justify-content:center;font-family:Sora;font-weight:800;color:#fff;flex:none}
+.post-head b{display:block;font-size:.95rem}
+.post-head small{color:var(--mut);font-size:.78rem}
+.selo{margin-left:auto;font-size:.68rem;border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.media{position:relative;aspect-ratio:4/5;background:linear-gradient(150deg,#2a1e63,#120e2e 70%)}
+.media video,.media img{width:100%;height:100%;object-fit:cover;display:block}
+.media .play{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;color:#fff;text-decoration:none;text-align:center;padding:20px}
+.play .circ{width:68px;height:68px;border-radius:50%;background:rgba(255,210,63,.92);color:#1a1400;display:flex;align-items:center;justify-content:center;font-size:1.5rem;padding-left:5px}
+.play small{color:var(--mut)}
+.post-body{padding:14px 16px 18px}
+.post-body p{font-size:.95rem}
+.actions{display:flex;gap:10px;margin:12px 0 4px}
+.chip{background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:.85rem}
+.chip.liked{color:#ff5d7a;border-color:#ff5d7a}
+.comments{margin-top:10px;display:grid;gap:8px}
+.comment{background:rgba(255,255,255,.05);border-radius:12px;padding:9px 12px;font-size:.88rem}
+.comment b{color:var(--acc)}
+.cform{display:flex;gap:8px;margin-top:10px}
+.cform input{flex:1;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:10px 14px;color:var(--ink);min-width:0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.step{border-top:3px solid var(--acc);padding-top:16px}
+.step b{font-family:Sora}
+.step p{color:var(--mut);font-size:.95rem;margin-top:6px}
+.final{background:linear-gradient(135deg,var(--acc2),#3b2a8f);border-radius:28px;padding:52px 34px;text-align:center}
+.final p{color:#ddd6ff;max-width:52ch;margin:12px auto 26px}
+footer{border-top:1px solid var(--line);padding:38px 0 46px;color:var(--mut);font-size:.9rem}
+.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+footer a{color:var(--mut)}
+.credit{margin-top:22px;font-size:.82rem}
+.credit a{color:var(--acc);text-decoration:none}
+.wa{position:fixed;right:18px;bottom:18px;z-index:60;background:#25d366;color:#06351a;font-weight:700;text-decoration:none;padding:13px 20px;border-radius:999px;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+@media(max-width:640px){.menu{display:none}.hero{padding-top:120px}section{padding:56px 0}.feed{max-height:72vh}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#">ELEVA<span>.</span><small>Agência de Marketing</small></a>
+<nav class="menu"><a href="#servicos">Serviços</a><a href="#vitrine">Trabalhos recentes</a><a href="#como">Como funciona</a></nav>
+<a class="btn sm" href="https://wa.me/message/MHDABSKJNNTZN1" target="_blank" rel="noopener">Falar comigo</a>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+<span class="tag">💡 Marketing digital · João Pessoa – PB</span>
+<h1>Eu elevo sua marca com <em>soluções criativas</em> — e facilito sua rotina.</h1>
+<p>Marketing não é só propaganda: é conhecer seu cliente e mostrar por que ele deve confiar e comprar de você. Eu cuido do conteúdo e das redes da sua empresa para você cuidar do seu negócio.</p>
+<div class="cta">
+<a class="btn" href="https://wa.me/message/MHDABSKJNNTZN1" target="_blank" rel="noopener">Quero elevar minha marca</a>
+<a class="btn ghost" href="#vitrine">Ver trabalhos recentes</a>
+</div>
+</div></div>
+
+<section id="servicos"><div class="wrap">
+<span class="sec-tag">O que eu faço por você</span>
+<h2>Serviços para sua marca aparecer do jeito certo</h2>
+<p class="sub">Você já faz um trabalho bem feito. Eu ajudo mais gente a ver isso, com conteúdo pensado para o seu cliente — sem você precisar parar sua rotina.</p>
+<div class="grid">
+<div class="card"><div class="ico">📷</div><h3>Criação de conteúdo</h3><p>Captação de foto e vídeo do seu negócio, com roteiro e edição pensados para vender — não só para postar.</p></div>
+<div class="card"><div class="ico">🧑‍💻</div><h3>Gestão de redes sociais</h3><p>Planejamento, postagens e acompanhamento do seu Instagram, para sua marca estar presente toda semana.</p></div>
+<div class="card"><div class="ico">🎯</div><h3>Marketing estratégico</h3><p>Estratégia para conhecer seu cliente e mostrar por que o seu produto ou serviço é a melhor opção para ele.</p></div>
+<div class="card"><div class="ico">🚀</div><h3>Elevação de marca</h3><p>Posicionamento e presença digital para sua empresa ser lembrada — e escolhida — na hora da compra.</p></div>
+</div>
+</div></section>
+
+<section id="vitrine"><div class="wrap">
+<span class="sec-tag">Vitrine viva</span>
+<h2>Trabalhos recentes, direto da captação</h2>
+<p class="sub">Aqui eu posto os vídeos e fotos novos que faço para os meus clientes, como numa rede social. Curta, comente e acompanhe de perto o que estou produzindo.</p>
+<div class="feed" id="feed"></div>
+</div></section>
+
+<section id="como"><div class="wrap">
+<span class="sec-tag">Como funciona</span>
+<h2>Simples para você, do primeiro contato à postagem</h2>
+<p class="sub">Soluções simples para facilitar sua rotina: você aprova, eu executo.</p>
+<div class="steps">
+<div class="step"><b>1 · Conversa</b><p>Você me chama no WhatsApp e me conta do seu negócio e do que você precisa.</p></div>
+<div class="step"><b>2 · Estratégia</b><p>Eu monto o plano de conteúdo pensando no seu cliente e no seu objetivo.</p></div>
+<div class="step"><b>3 · Captação</b><p>Vou até você gravar foto e vídeo com direção, sem travar sua operação.</p></div>
+<div class="step"><b>4 · Publicação</b><p>Edito, posto e acompanho. Você vê tudo aqui na vitrine e no seu Instagram.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap"><div class="final">
+<h2>Vamos elevar sua marca?</h2>
+<p>Me chama no WhatsApp, me conta do seu negócio e eu te mostro o caminho mais simples para começar.</p>
+<a class="btn" href="https://wa.me/message/MHDABSKJNNTZN1" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">
+<div class="foot">
+<div><b style="color:var(--ink)">Agência Eleva</b> · Marketing Digital<br>João Pessoa – PB</div>
+<div><a href="https://www.instagram.com/agencia_elevaa" target="_blank" rel="noopener">@agencia_elevaa</a><br><a href="https://wa.me/message/MHDABSKJNNTZN1" target="_blank" rel="noopener">WhatsApp</a></div>
+</div>
+<p class="credit">Página criada por <a href="https://alissonlira.com.br" target="_blank" rel="noopener">Alisson Lira</a></p>
+</div></footer>
+
+<a class="wa" href="https://wa.me/message/MHDABSKJNNTZN1" target="_blank" rel="noopener">WhatsApp</a>
+
+<script>
+const KEY='eleva_posts_v1', LIKE='eleva_likes_v1', COM='eleva_comments_v1';
+const seed=[
+ {id:'seed1',type:'video-link',url:'https://www.instagram.com/reel/DfERNWROiMi/',client:'Sabores de Cajazeiras',caption:'Dia de captação por aqui 🎬 Bastidor real de um cliente — toca no play para ver o vídeo no meu Instagram.',when:'Trabalho real',real:true},
+ {id:'seed2',type:'placeholder',client:'Seu negócio aqui',caption:'Este espaço é ilustrativo: é aqui que entra o vídeo novo que eu gravar para você, postado por mim mesma, sem depender de ninguém.',when:'Exemplo ilustrativo'},
+ {id:'seed3',type:'placeholder',client:'Bastidores',caption:'Foto ou vídeo de bastidor também entra na vitrine, com legenda, curtida e comentário — igual a uma rede social do seu negócio.',when:'Exemplo ilustrativo'}
+];
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function media(p){
+ if(p.type==='video'&&p.src)return '<video src="'+p.src+'" controls playsinline preload="metadata"></video>';
+ if(p.type==='photo'&&p.src)return '<img src="'+p.src+'" alt="'+esc(p.caption)+'">';
+ if(p.type==='video-link')return '<a class="play" href="'+p.url+'" target="_blank" rel="noopener"><span class="circ">▶</span><b>Ver o vídeo da captação</b><small>abre no Instagram @agencia_elevaa</small></a>';
+ return '<div class="play"><span class="circ">▶</span><b>Vídeo novo entra aqui</b><small>postado pela agência, direto do painel</small></div>';
+}
+function render(){
+ const posts=[...load(KEY,[]),...seed], likes=load(LIKE,{}), coms=load(COM,{});
+ document.getElementById('feed').innerHTML=posts.map(p=>`
+ <article class="post">
+  <div class="post-head"><div class="avatar">E</div><div><b>Agência Eleva</b><small>${esc(p.client||'')} · ${esc(p.when||'agora')}</small></div>${p.real?'':'<span class="selo">ilustrativo</span>'}</div>
+  <div class="media">${media(p)}</div>
+  <div class="post-body"><p>${esc(p.caption)}</p>
+   <div class="actions"><button class="chip ${likes[p.id]?'liked':''}" onclick="like('${p.id}')">${likes[p.id]?'♥':'♡'} Curtir</button><button class="chip" onclick="document.getElementById('c-${p.id}').focus()">💬 Comentar</button></div>
+   <div class="comments">${(coms[p.id]||[]).map(c=>'<div class="comment"><b>'+esc(c.name)+'</b> '+esc(c.text)+'</div>').join('')}</div>
+   <form class="cform" onsubmit="return comment(event,'${p.id}')"><input id="c-${p.id}" placeholder="Escreva um comentário..." maxlength="200"><button class="btn sm" type="submit">Enviar</button></form>
+  </div>
+ </article>`).join('');
+}
+function like(id){const l=load(LIKE,{});l[id]=!l[id];save(LIKE,l);render()}
+function comment(ev,id){ev.preventDefault();const inp=document.getElementById('c-'+id);const t=inp.value.trim();if(!t)return false;const c=load(COM,{});(c[id]=c[id]||[]).push({name:'Visitante',text:t});save(COM,c);render();return false}
+render();
+</script>
+</body>
+</html>

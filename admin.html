@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel — Agência Eleva</title>
+<meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0b1e;--card:#1d1842;--ink:#f5f3ff;--mut:#b9b3d9;--acc:#ffd23f;--acc2:#7c5cff;--line:rgba(255,255,255,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding:22px}
+.wrap{max-width:640px;margin:0 auto}
+h1,h2{font-family:Sora,sans-serif}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;margin-bottom:18px}
+label{display:block;font-size:.85rem;color:var(--mut);margin:14px 0 6px}
+input,textarea,select{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);font:inherit}
+.btn{display:inline-block;background:var(--acc);color:#1a1400;font-weight:700;padding:12px 22px;border-radius:999px;border:0;cursor:pointer;margin-top:18px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.bell{position:relative;background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--ink);width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:1.1rem}
+.badge{position:absolute;top:-4px;right:-4px;background:#e63950;color:#fff;font-size:.68rem;font-weight:700;min-width:19px;height:19px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.hidden{display:none}
+.nov{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.nov small{color:var(--mut)}
+.nov .novo{background:var(--acc);color:#1a1400;font-size:.68rem;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:8px}
+.nov p{color:var(--mut);font-size:.93rem;margin-top:6px}
+.mine{display:grid;gap:10px}
+.mine div{display:flex;justify-content:space-between;gap:12px;align-items:center;background:rgba(255,255,255,.05);border-radius:12px;padding:12px 14px;font-size:.92rem}
+.del{background:transparent;border:1px solid var(--line);color:#ff8fa3;border-radius:999px;padding:6px 12px;cursor:pointer;flex:none}
+#preview{max-width:100%;border-radius:14px;margin-top:12px}
+.err{color:#ff8fa3;font-size:.9rem;margin-top:10px}
+.ok{color:#7be495;font-size:.92rem;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><h1 style="font-size:1.4rem">ELEVA<span style="color:var(--acc)">.</span> <small style="font-family:Inter;font-size:.8rem;color:var(--mut)">seu painel</small></h1>
+<div id="top-actions" class="hidden"><button class="bell" id="bell" aria-label="Novidades do seu painel">🔔<span class="badge hidden" id="badge"></span></button>
+<button class="btn ghost" id="logout" style="margin:0 0 0 8px;padding:10px 16px">Sair</button></div></div>
+
+<div class="card" id="login-card">
+<h2>Entrar no painel</h2>
+<label>Usuário</label><input id="user" autocomplete="username">
+<label>Senha</label><input id="pass" type="password" autocomplete="current-password">
+<p class="err hidden" id="login-err">Usuário ou senha não conferem. Tenta de novo?</p>
+<button class="btn" id="login">Entrar</button>
+</div>
+
+<div id="panel" class="hidden">
+<div class="card hidden" id="novidades-card"><h2 style="margin-bottom:14px">Novidades do seu painel</h2><div id="novidades"></div></div>
+
+<div class="card">
+<h2>Nova postagem na vitrine</h2>
+<label>Vídeo ou foto do cliente</label>
+<input type="file" id="file" accept="video/*,image/*">
+<img id="preview" class="hidden" alt="Prévia">
+<video id="preview-v" class="hidden" controls playsinline style="max-width:100%;border-radius:14px;margin-top:12px"></video>
+<label>Nome do cliente / trabalho</label><input id="client" placeholder="Ex.: Sabores de Cajazeiras">
+<label>Legenda</label><textarea id="caption" rows="3" placeholder="Conta como foi essa captação..."></textarea>
+<p class="err hidden" id="post-err"></p><p class="ok hidden" id="post-ok">Publicado! Já está aparecendo na sua vitrine. 🎉</p>
+<button class="btn" id="publish">Publicar na vitrine</button>
+</div>
+
+<div class="card"><h2 style="margin-bottom:14px">Suas postagens</h2><div class="mine" id="mine"></div></div>
+</div>
+</div>
+
+<script src="assets/js/novidades.js"></script>
+<script>
+const KEY='eleva_posts_v1', SES='eleva_admin_sessao', READ='eleva_novidades_lidas';
+const $=id=>document.getElementById(id);
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let media=null;
+function showPanel(){
+ $('login-card').classList.add('hidden');$('panel').classList.remove('hidden');$('top-actions').classList.remove('hidden');
+ renderMine();renderBadge();
+}
+if(sessionStorage.getItem(SES)==='1'||localStorage.getItem(SES)==='1')showPanel();
+$('login').onclick=()=>{
+ if($('user').value.trim().toLowerCase()==='eleva'&&$('pass').value==='demo123'){localStorage.setItem(SES,'1');showPanel()}
+ else $('login-err').classList.remove('hidden');
+};
+$('logout').onclick=()=>{localStorage.removeItem(SES);sessionStorage.removeItem(SES);location.reload()};
+$('file').onchange=e=>{
+ const f=e.target.files[0];if(!f)return;
+ const r=new FileReader();
+ r.onload=()=>{media={type:f.type.startsWith('video')?'video':'photo',src:r.result};
+  $('preview').classList.toggle('hidden',media.type!=='photo');
+  $('preview-v').classList.toggle('hidden',media.type!=='video');
+  if(media.type==='photo')$('preview').src=media.src;else $('preview-v').src=media.src;};
+ r.readAsDataURL(f);
+};
+$('publish').onclick=()=>{
+ const cap=$('caption').value.trim(),err=$('post-err');
+ if(!media){err.textContent='Escolha o vídeo ou a foto primeiro.';err.classList.remove('hidden');return}
+ if(!cap){err.textContent='Escreva uma legenda para a postagem.';err.classList.remove('hidden');return}
+ err.classList.add('hidden');
+ const posts=load(KEY,[]);
+ posts.unshift({id:'p'+Date.now(),type:media.type,src:media.src,client:$('client').value.trim()||'Trabalho recente',caption:cap,when:'agora'});
+ try{localStorage.setItem(KEY,JSON.stringify(posts))}catch(e){err.textContent='Arquivo grande demais para esta demonstração. Na versão final ele sobe para a nuvem.';err.classList.remove('hidden');return}
+ media=null;$('file').value='';$('caption').value='';$('client').value='';
+ $('preview').classList.add('hidden');$('preview-v').classList.add('hidden');
+ $('post-ok').classList.remove('hidden');renderMine();
+};
+function renderMine(){
+ const posts=load(KEY,[]);
+ $('mine').innerHTML=posts.length?posts.map(p=>'<div><span>'+(p.type==='video'?'🎬':'📷')+' <b>'+esc(p.client)+'</b> — '+esc(p.caption.slice(0,60))+'</span><button class="del" onclick="del(\''+p.id+'\')">Excluir</button></div>').join(''):'<p style="color:var(--mut)">Nenhuma postagem sua ainda. A primeira entra aqui em cima. 👆</p>';
+}
+function del(id){localStorage.setItem(KEY,JSON.stringify(load(KEY,[]).filter(p=>p.id!==id)));renderMine()}
+function unread(){const read=load(READ,[]);return (window.ELEVA_NOVIDADES||[]).filter(n=>!read.includes(n.id))}
+function renderBadge(){const n=unread().length;const b=$('badge');b.textContent=n;b.classList.toggle('hidden',!n)}
+$('bell').onclick=()=>{
+ const read=load(READ,[]),card=$('novidades-card');
+ $('novidades').innerHTML=(window.ELEVA_NOVIDADES||[]).map(n=>'<div class="nov"><b>'+esc(n.titulo)+'</b>'+(read.includes(n.id)?'':'<span class="novo">Novo</span>')+'<br><small>'+esc(n.data)+'</small><p>'+esc(n.texto)+'</p><p><b style="color:var(--ink)">Como usar:</b> '+esc(n.comoUsar)+'</p></div>').join('');
+ card.classList.toggle('hidden');
+ if(!card.classList.contains('hidden')){localStorage.setItem(READ,JSON.stringify((window.ELEVA_NOVIDADES||[]).map(n=>n.id)));setTimeout(renderBadge,600)}
+};
+</script>
+</body>
+</html>

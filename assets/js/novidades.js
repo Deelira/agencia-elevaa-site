@@ -2,6 +2,13 @@
 // com id novo e único, data, título, texto simples e comoUsar.
 window.ELEVA_NOVIDADES = [
   {
+    id: "estetica-premium-2026-12-14",
+    data: "14/12/2026",
+    titulo: "Página mais alinhada e profissional",
+    texto: "Centralizei os botões da página e deixei as ações da vitrine mais limpas e alinhadas no celular.",
+    comoUsar: "É só abrir a página da agência no celular e conferir."
+  },
+  {
     id: "vitrine-video-2026-12-14",
     data: "14/12/2026",
     titulo: "Sua vitrine agora aceita vídeo 🎬",

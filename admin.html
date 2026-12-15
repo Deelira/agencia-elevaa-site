@@ -55,6 +55,45 @@ input,textarea,select{width:100%;background:#fff;border:1px solid var(--line);bo
 .next-list div{display:flex;justify-content:space-between;gap:12px;background:#f6f6f4;border-radius:12px;padding:11px 14px;font-size:.92rem;flex-wrap:wrap}
 .next-list small{color:var(--mut)}
 h2 .sub{font-family:Inter,sans-serif;font-size:.85rem;color:var(--mut);font-weight:400;display:block;margin-top:4px}
+.panel-nav{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}
+.panel-nav::-webkit-scrollbar{display:none}
+.panel-nav a{white-space:nowrap;text-decoration:none;font-size:.85rem;font-weight:600;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 15px}
+.chip.aprovado{background:#137333;color:#fff}
+.chip.ajuste{background:#b3261e;color:#fff}
+.chip.aguardando{background:#fff;border:1px solid var(--ink)}
+.cal-topo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0;flex-wrap:wrap}
+.cal-topo b{font-family:Sora,sans-serif;font-size:1.1rem}.cal-topo b::first-letter{text-transform:uppercase}
+.cal-nav{display:flex;gap:8px}
+.cal-grade{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-dow{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);text-align:center;padding:4px 0}
+.cal-dia{min-height:86px;background:#f6f6f4;border:1px solid transparent;border-radius:12px;padding:7px;cursor:pointer;text-align:left;font:inherit;color:var(--ink);display:block;width:100%}
+.cal-dia.fora{opacity:.38}
+.cal-dia.hoje{border-color:#111}
+.cal-dia.sel{background:#111;color:#fff}
+.cal-dia .num{font-weight:700;font-size:.85rem}
+.cal-ev{display:block;font-size:.68rem;line-height:1.3;background:#fff;border:1px solid var(--line);border-radius:7px;padding:2px 6px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.cal-dia.sel .cal-ev{background:#2b2b2b;color:#fff;border-color:#444}
+.cal-ev i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#999;margin-right:4px}
+.cal-ev.publicado i{background:#137333}.cal-ev.agendado i{background:#111}.cal-ev.rascunho i{background:#c9c9c2}
+.cal-legenda{display:flex;gap:16px;flex-wrap:wrap;color:var(--mut);font-size:.82rem;margin-top:12px}
+.cal-legenda i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.midias{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:14px}
+.midia{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.midia .thumb{aspect-ratio:4/3;background:#111;display:grid;place-items:center;color:#fff}
+.midia .thumb img,.midia .thumb video{width:100%;height:100%;object-fit:cover;display:block}
+.midia .info{padding:12px 14px;font-size:.9rem}
+.midia .info small{color:var(--mut);display:block;margin-top:2px}
+.midia .acts{display:flex;gap:8px;flex-wrap:wrap;padding:0 14px 14px}
+.rel-resumo{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.rel-tabela{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:10px}
+.rel-tabela th,.rel-tabela td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.rel-tabela th{font-size:.75rem;text-transform:uppercase;letter-spacing:.07em;color:var(--mut)}
+@media print{
+ body{padding:0;background:#fff}
+ .top,.panel-nav,#login-card,.card:not(#relatorio-card),.no-print{display:none!important}
+ #relatorio-card{border:0;border-radius:0;padding:0;margin:0}
+ .metric{border:1px solid #ccc!important}
+}
 @media(max-width:640px){
  body{padding:14px}
  .card{padding:20px 16px}
@@ -62,6 +101,13 @@ h2 .sub{font-family:Inter,sans-serif;font-size:.85rem;color:var(--mut);font-weig
  .grid2,.grid3,.filters{grid-template-columns:1fr}
  .row{flex-direction:column}
  .row .acts{justify-content:flex-start}
+ .cal-dia{min-height:58px;padding:5px;border-radius:9px}
+ .cal-ev{font-size:0;padding:0;border:0;background:transparent;text-align:center}
+ .cal-ev i{width:8px;height:8px;margin:3px 1px 0}
+ .cal-dia.sel .cal-ev{background:transparent}
+ .rel-resumo{grid-template-columns:1fr 1fr}
+ .rel-tabela{font-size:.82rem}
+ .rel-tabela th:nth-child(4),.rel-tabela td:nth-child(4){display:none}
 }
 </style>
 </head>
@@ -80,9 +126,12 @@ h2 .sub{font-family:Inter,sans-serif;font-size:.85rem;color:var(--mut);font-weig
 </div>
 
 <div id="panel" class="hidden">
+<nav class="panel-nav" aria-label="Seções do painel">
+<a href="#resumo-card">Resumo</a><a href="#clientes-card">Clientes</a><a href="#conteudos-card">Conteúdos</a><a href="#calendario-card">Calendário</a><a href="#aprovacoes-card">Aprovações</a><a href="#midias-card">Biblioteca de mídia</a><a href="#relatorio-card">Relatório mensal</a><a href="#vitrine-card">Vitrine</a>
+</nav>
 <div class="card hidden" id="novidades-card"><h2 style="margin-bottom:14px">Novidades do seu painel</h2><div id="novidades"></div></div>
 
-<div class="card">
+<div class="card" id="resumo-card">
 <h2>Resumo da agência<span class="sub">Seus clientes e conteúdos num olhar só.</span></h2>
 <div class="metrics" style="margin-top:16px">
 <div class="metric"><b id="m-clientes">0</b><span>clientes</span></div>
@@ -94,7 +143,7 @@ h2 .sub{font-family:Inter,sans-serif;font-size:.85rem;color:var(--mut);font-weig
 <div class="next-list" id="proximos"></div>
 </div>
 
-<div class="card">
+<div class="card" id="clientes-card">
 <h2>Clientes<span class="sub">Quem você atende, com contato e observação guardados aqui.</span></h2>
 <div class="filters" style="grid-template-columns:1fr">
 <input id="cli-busca" type="search" placeholder="Buscar cliente por nome, segmento ou contato...">
@@ -113,7 +162,7 @@ h2 .sub{font-family:Inter,sans-serif;font-size:.85rem;color:var(--mut);font-weig
 <button class="btn ghost hidden" id="cli-cancelar">Cancelar edição</button>
 </div>
 
-<div class="card">
+<div class="card" id="conteudos-card">
 <h2>Conteúdos<span class="sub">O que está em rascunho, agendado ou já publicado, por cliente.</span></h2>
 <div class="filters">
 <input id="con-busca" type="search" placeholder="Buscar conteúdo...">
@@ -143,12 +192,64 @@ h2 .sub{font-family:Inter,sans-serif;font-size:.85rem;color:var(--mut);font-weig
 </select></div>
 </div>
 <label>Legenda / observação</label><textarea id="con-nota" rows="2" placeholder="Ideia da legenda, o que falta gravar..."></textarea>
+<label>Mídia da biblioteca (opcional — aparece na página de aprovação neste aparelho)</label>
+<select id="con-midia"><option value="">Sem mídia anexada</option></select>
 <p class="err hidden" id="con-err"></p><p class="ok hidden" id="con-ok"></p>
 <button class="btn" id="con-salvar">Salvar conteúdo</button>
 <button class="btn ghost hidden" id="con-cancelar">Cancelar edição</button>
 </div>
 
-<div class="card">
+
+<div class="card" id="calendario-card">
+<h2>Calendário editorial<span class="sub">O mês inteiro num olhar: cada conteúdo na sua data. Toque num dia para ver a lista, toque num conteúdo para editar.</span></h2>
+<div class="cal-topo">
+<button class="del" id="cal-ant" type="button">← Mês anterior</button>
+<b id="cal-titulo"></b>
+<div class="cal-nav"><button class="del" id="cal-hoje" type="button">Hoje</button><button class="del" id="cal-prox" type="button">Próximo mês →</button></div>
+</div>
+<div class="cal-grade" id="cal-grade"></div>
+<div class="cal-legenda"><span><i style="background:#137333"></i>Publicado</span><span><i style="background:#111"></i>Agendado</span><span><i style="background:#c9c9c2"></i>Rascunho</span></div>
+<h2 style="font-size:1.05rem;margin-top:20px" id="cal-dia-titulo">Conteúdos do dia</h2>
+<div class="rows" id="cal-dia-lista"></div>
+</div>
+
+<div class="card" id="aprovacoes-card">
+<h2>Aprovação do cliente<span class="sub">Em cada conteúdo, toque em “Link de aprovação”, copie e mande para o cliente. Ele abre sem login, vê o conteúdo e toca em Aprovar ou Pedir ajuste — a decisão fica guardada no aparelho dele e ele te devolve a resposta pronta para colar no WhatsApp. Se ele aprovar neste mesmo aparelho, a decisão também aparece aqui.</span></h2>
+<div class="rows" id="aprovacoes"></div>
+</div>
+
+<div class="card" id="midias-card">
+<h2>Biblioteca de mídia<span class="sub">Fotos e vídeos guardados por cliente, prontos para publicar na vitrine ou anexar a um conteúdo.</span></h2>
+<div class="filters">
+<input id="mid-busca" type="search" placeholder="Buscar por título, cliente ou etiqueta...">
+<select id="mid-filtro-cliente" aria-label="Filtrar mídia por cliente"><option value="">Todos os clientes</option></select>
+<select id="mid-filtro-tipo" aria-label="Filtrar mídia por tipo"><option value="">Foto e vídeo</option><option value="photo">Só fotos</option><option value="video">Só vídeos</option></select>
+</div>
+<div class="midias" id="midias"></div>
+<h2 style="font-size:1.05rem;margin-top:22px">Guardar nova mídia</h2>
+<div class="grid2">
+<div><label>Cliente</label><select id="mid-cliente"></select></div>
+<div><label>Título</label><input id="mid-titulo" placeholder="Ex.: Bastidores da cozinha — take 1"></div>
+</div>
+<label>Etiquetas (separadas por vírgula)</label><input id="mid-tags" placeholder="Ex.: reels, bastidor, prato do dia">
+<label>Foto ou vídeo</label><input type="file" id="mid-file" accept="video/*,image/*">
+<img id="mid-preview" class="hidden" alt="Prévia da mídia" style="max-width:100%;border-radius:14px;margin-top:12px">
+<video id="mid-preview-v" class="hidden" controls playsinline style="max-width:100%;border-radius:14px;margin-top:12px"></video>
+<p class="err hidden" id="mid-err"></p><p class="ok hidden" id="mid-ok"></p>
+<button class="btn" id="mid-salvar">Guardar na biblioteca</button>
+</div>
+
+<div class="card" id="relatorio-card">
+<h2>Relatório mensal<span class="sub">Resumo simples do mês para mostrar ao cliente ou guardar. Escolha o mês e imprima ou salve em PDF.</span></h2>
+<div class="filters no-print" style="grid-template-columns:1fr 1fr auto">
+<input id="rel-mes" type="month" aria-label="Mês do relatório">
+<select id="rel-cliente" aria-label="Cliente do relatório"><option value="">Todos os clientes</option></select>
+<button class="btn" id="rel-imprimir" type="button" style="margin-top:0">Imprimir / PDF</button>
+</div>
+<div id="relatorio"></div>
+</div>
+
+<div class="card" id="vitrine-card">
 <h2>Nova postagem na vitrine</h2>
 <label>Vídeo ou foto do cliente</label>
 <input type="file" id="file" accept="video/*,image/*">
@@ -168,6 +269,7 @@ h2 .sub{font-family:Inter,sans-serif;font-size:.85rem;color:var(--mut);font-weig
 <script>
 const KEY='eleva_posts_v1', SES='eleva_admin_sessao', READ='eleva_novidades_lidas';
 const CLI='eleva_clientes_v1', CON='eleva_conteudos_v1';
+const APR='eleva_aprovacoes_v1', MID='eleva_midias_v1';
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
@@ -192,13 +294,16 @@ function seed(){
  }
 }
 let media=null, editCli=null, editCon=null;
+let calRef=new Date();calRef.setDate(1);
+let calSel=new Date().toISOString().slice(0,10);
+let midiaNova=null;
 const STATUS={rascunho:'Rascunho',agendado:'Agendado',publicado:'Publicado'};
 function dataBR(iso){if(!iso)return 'sem data';const p=iso.split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:iso}
 function showPanel(){
  $('login-card').classList.add('hidden');$('panel').classList.remove('hidden');$('top-actions').classList.remove('hidden');
  seed();renderAll();renderBadge();
 }
-function renderAll(){renderDashboard();renderClientes();renderConteudos();renderMine()}
+function renderAll(){renderDashboard();renderClientes();renderConteudos();renderCalendario();renderAprovacoes();renderMidias();renderRelatorio();renderMine()}
 if(sessionStorage.getItem(SES)==='1'||localStorage.getItem(SES)==='1')showPanel();
 $('login').onclick=async()=>{
  const userOk=$('user').value.trim().toLowerCase()==='eleva';
@@ -252,6 +357,14 @@ function renderClientes(){
  s.innerHTML=todos.length?todos.map(c=>'<option value="'+c.id+'">'+esc(c.nome)+'</option>').join(''):'<option value="">Cadastre um cliente primeiro</option>';
  if([...f.options].some(o=>o.value===fv))f.value=fv;
  if([...s.options].some(o=>o.value===sv))s.value=sv;
+ [['mid-filtro-cliente','Todos os clientes'],['rel-cliente','Todos os clientes']].forEach(([id,rot])=>{
+  const el=$(id);if(!el)return;const v=el.value;
+  el.innerHTML='<option value="">'+rot+'</option>'+todos.map(c=>'<option value="'+c.id+'">'+esc(c.nome)+'</option>').join('');
+  if([...el.options].some(o=>o.value===v))el.value=v;
+ });
+ const mc=$('mid-cliente');
+ if(mc){const v=mc.value;mc.innerHTML=todos.length?todos.map(c=>'<option value="'+c.id+'">'+esc(c.nome)+'</option>').join(''):'<option value="">Cadastre um cliente primeiro</option>';
+  if([...mc.options].some(o=>o.value===v))mc.value=v;}
 }
 function limparFormCliente(){
  editCli=null;
@@ -304,18 +417,23 @@ function renderConteudos(){
   .filter(c=>(!fc||c.clienteId===fc)&&(!fs||c.status===fs)&&
    (!q||norm([c.titulo,nomeCliente(c),c.formato,c.nota].join(' ')).includes(q)))
   .sort((a,b)=>(b.data||'').localeCompare(a.data||''));
- $('conteudos').innerHTML=lista.length?lista.map(c=>
-  '<div class="row"><div><b>'+esc(c.titulo)+'</b><span class="chip '+c.status+'">'+STATUS[c.status]+'</span>'+
+ const aprov=load(APR,{});
+ $('conteudos').innerHTML=lista.length?lista.map(c=>{
+  const ap=aprov[c.id];
+  const chipAp=ap?'<span class="chip '+ap.status+'">'+(ap.status==='aprovado'?'✓ Aprovado pelo cliente':'✎ Ajuste pedido')+'</span>':'';
+  return '<div class="row"><div><b>'+esc(c.titulo)+'</b><span class="chip '+c.status+'">'+STATUS[c.status]+'</span>'+chipAp+
   (c.exemplo?'<span class="chip exemplo">exemplo</span>':'')+
   '<small>'+esc(nomeCliente(c))+' · '+esc(c.formato||'Conteúdo')+' · '+dataBR(c.data)+'</small>'+
-  (c.nota?'<small>'+esc(c.nota)+'</small>':'')+'</div>'+
-  '<div class="acts"><button class="del" onclick="editarConteudo(\''+c.id+'\')">Editar</button>'+
-  '<button class="del" onclick="excluirConteudo(\''+c.id+'\')">Excluir</button></div></div>'
- ).join(''):'<p class="empty">Nenhum conteúdo aqui com esses filtros. Ajusta a busca ou cadastra um novo aqui embaixo. 👇</p>';
+  (c.nota?'<small>'+esc(c.nota)+'</small>':'')+
+  (ap&&ap.nota?'<small><b>Pedido do cliente:</b> '+esc(ap.nota)+'</small>':'')+'</div>'+
+  '<div class="acts"><button class="del" onclick="copiarLinkAprovacao(\''+c.id+'\',this)">Link de aprovação</button>'+
+  '<button class="del" onclick="editarConteudo(\''+c.id+'\')">Editar</button>'+
+  '<button class="del" onclick="excluirConteudo(\''+c.id+'\')">Excluir</button></div></div>';
+ }).join(''):'<p class="empty">Nenhum conteúdo aqui com esses filtros. Ajusta a busca ou cadastra um novo aqui embaixo. 👇</p>';
 }
 function limparFormConteudo(){
  editCon=null;
- $('con-titulo').value='';$('con-nota').value='';$('con-data').value='';
+ $('con-titulo').value='';$('con-nota').value='';$('con-data').value='';$('con-midia').value='';
  $('con-status').value='rascunho';
  $('con-form-titulo').textContent='Novo conteúdo';
  $('con-salvar').textContent='Salvar conteúdo';
@@ -330,6 +448,7 @@ window.editarConteudo=id=>{
  $('con-data').value=c.data||'';
  $('con-formato').value=c.formato||'Reels / vídeo';
  $('con-nota').value=c.nota||'';
+ if([...$('con-midia').options].some(o=>o.value===(c.midiaId||'')))$('con-midia').value=c.midiaId||'';
  $('con-form-titulo').textContent='Editar conteúdo';
  $('con-salvar').textContent='Salvar alterações';
  $('con-cancelar').classList.remove('hidden');
@@ -355,7 +474,7 @@ $('con-salvar').onclick=()=>{
  err.classList.add('hidden');
  const cli=load(CLI,[]).find(x=>x.id===clienteId);
  const dados={titulo,clienteId,clienteNome:cli?cli.nome:'',status:$('con-status').value,
-  data:$('con-data').value,formato:$('con-formato').value,nota:$('con-nota').value.trim()};
+  data:$('con-data').value,formato:$('con-formato').value,nota:$('con-nota').value.trim(),midiaId:$('con-midia').value||''};
  const conteudos=load(CON,[]);
  if(editCon){
   const i=conteudos.findIndex(x=>x.id===editCon);
@@ -367,6 +486,165 @@ $('con-salvar').onclick=()=>{
  }
  save(CON,conteudos);limparFormConteudo();ok.classList.remove('hidden');renderAll();
 };
+
+
+/* ---- Aprovação do cliente por link ---- */
+function linkAprovacao(c){
+ const payload={id:c.id,titulo:c.titulo,cliente:nomeCliente(c),formato:c.formato||'',data:c.data||'',nota:c.nota||'',midiaId:c.midiaId||''};
+ const b64=btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+ return location.origin+location.pathname.replace(/admin\.html$/,'')+'aprovacao.html#'+b64;
+}
+window.copiarLinkAprovacao=(id,btn)=>{
+ const c=load(CON,[]).find(x=>x.id===id);if(!c)return;
+ const link=linkAprovacao(c);
+ const pronto=()=>{if(btn){const t=btn.textContent;btn.textContent='Link copiado ✓';setTimeout(()=>btn.textContent=t,2200)}};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(link).then(pronto).catch(()=>prompt('Copie o link de aprovação e mande para o cliente:',link));
+ else prompt('Copie o link de aprovação e mande para o cliente:',link);
+};
+function renderAprovacoes(){
+ const el=$('aprovacoes');if(!el)return;
+ const aprov=load(APR,{}),ids=Object.keys(aprov);
+ el.innerHTML=ids.length?ids.map(id=>{
+  const a=aprov[id];
+  return '<div class="row"><div><b>'+esc(a.titulo||'Conteúdo')+'</b><span class="chip '+a.status+'">'+(a.status==='aprovado'?'✓ Aprovado':'✎ Ajuste pedido')+'</span>'+
+   '<small>'+esc(a.cliente||'')+(a.quando?' · '+esc(a.quando):'')+'</small>'+
+   (a.nota?'<small><b>Pedido:</b> '+esc(a.nota)+'</small>':'')+'</div>'+
+   '<div class="acts"><button class="del" onclick="limparAprovacao(\''+id+'\')">Limpar registro</button></div></div>';
+ }).join(''):'<p class="empty">Nenhuma decisão registrada neste aparelho ainda. Gere o link num conteúdo aqui em cima e mande para o cliente — ele aprova ou pede ajuste sem precisar de login.</p>';
+}
+window.limparAprovacao=id=>{const a=load(APR,{});delete a[id];save(APR,a);renderAll()};
+
+/* ---- Calendário editorial ---- */
+function isoDia(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function renderCalendario(){
+ const grade=$('cal-grade');if(!grade)return;
+ const ano=calRef.getFullYear(),mes=calRef.getMonth();
+ $('cal-titulo').textContent=calRef.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+ const conteudos=load(CON,[]);
+ const primeiro=new Date(ano,mes,1),inicio=new Date(ano,mes,1-primeiro.getDay());
+ const hoje=isoDia(new Date());
+ let html=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(d=>'<div class="cal-dow">'+d+'</div>').join('');
+ for(let i=0;i<42;i++){
+  const d=new Date(inicio);d.setDate(inicio.getDate()+i);
+  const iso=isoDia(d),doDia=conteudos.filter(c=>c.data===iso);
+  html+='<button type="button" class="cal-dia'+(d.getMonth()!==mes?' fora':'')+(iso===hoje?' hoje':'')+(iso===calSel?' sel':'')+'" onclick="selecionarDia(\''+iso+'\')" aria-label="'+dataBR(iso)+'">'+
+   '<span class="num">'+d.getDate()+'</span>'+
+   doDia.slice(0,2).map(c=>'<span class="cal-ev '+c.status+'"><i></i>'+esc(c.titulo)+'</span>').join('')+
+   (doDia.length>2?'<span class="cal-ev"><i></i>+'+(doDia.length-2)+' mais</span>':'')+'</button>';
+ }
+ grade.innerHTML=html;
+ const doDia=conteudos.filter(c=>c.data===calSel);
+ $('cal-dia-titulo').textContent='Conteúdos de '+dataBR(calSel);
+ $('cal-dia-lista').innerHTML=doDia.length?doDia.map(c=>
+  '<div class="row"><div><b>'+esc(c.titulo)+'</b><span class="chip '+c.status+'">'+STATUS[c.status]+'</span>'+
+  '<small>'+esc(nomeCliente(c))+' · '+esc(c.formato||'Conteúdo')+'</small></div>'+
+  '<div class="acts"><button class="del" onclick="copiarLinkAprovacao(\''+c.id+'\',this)">Link de aprovação</button>'+
+  '<button class="del" onclick="editarConteudo(\''+c.id+'\')">Editar</button></div></div>'
+ ).join(''):'<p class="empty">Nada neste dia. Cadastre um conteúdo com esta data e ele aparece aqui no calendário.</p>';
+}
+window.selecionarDia=iso=>{calSel=iso;const p=iso.split('-');calRef=new Date(+p[0],+p[1]-1,1);renderCalendario()};
+$('cal-ant').onclick=()=>{calRef.setMonth(calRef.getMonth()-1);renderCalendario()};
+$('cal-prox').onclick=()=>{calRef.setMonth(calRef.getMonth()+1);renderCalendario()};
+$('cal-hoje').onclick=()=>{calRef=new Date();calRef.setDate(1);calSel=isoDia(new Date());renderCalendario()};
+
+/* ---- Biblioteca de mídia por cliente ---- */
+function nomeClienteMidia(m){
+ const cli=load(CLI,[]).find(x=>x.id===m.clienteId);
+ return cli?cli.nome:(m.clienteNome||'Cliente removido');
+}
+function renderMidias(){
+ const el=$('midias');if(!el)return;
+ const q=norm($('mid-busca').value),fc=$('mid-filtro-cliente').value,ft=$('mid-filtro-tipo').value;
+ const lista=load(MID,[]).filter(m=>(!fc||m.clienteId===fc)&&(!ft||m.type===ft)&&
+  (!q||norm([m.titulo,nomeClienteMidia(m),m.tags].join(' ')).includes(q)));
+ el.innerHTML=lista.length?lista.map(m=>
+  '<div class="midia"><div class="thumb">'+(m.type==='video'
+    ?'<video src="'+m.src+'" controls playsinline preload="metadata"></video>'
+    :'<img src="'+m.src+'" alt="'+esc(m.titulo)+'">')+'</div>'+
+  '<div class="info"><b>'+esc(m.titulo)+'</b><small>'+esc(nomeClienteMidia(m))+' · '+(m.type==='video'?'Vídeo':'Foto')+(m.tags?' · '+esc(m.tags):'')+'</small></div>'+
+  '<div class="acts"><button class="del" onclick="publicarMidia(\''+m.id+'\')">Publicar na vitrine</button>'+
+  '<button class="del" onclick="excluirMidia(\''+m.id+'\')">Excluir</button></div></div>'
+ ).join(''):'<p class="empty">Nenhuma mídia aqui ainda. Guarde a primeira foto ou vídeo aqui embaixo, já separada por cliente. 👇</p>';
+ /* select de mídia do formulário de conteúdo */
+ const sel=$('con-midia');
+ if(sel){const v=sel.value;
+  sel.innerHTML='<option value="">Sem mídia anexada</option>'+load(MID,[]).map(m=>'<option value="'+m.id+'">'+esc(m.titulo)+' — '+esc(nomeClienteMidia(m))+'</option>').join('');
+  if([...sel.options].some(o=>o.value===v))sel.value=v;}
+}
+['mid-busca','mid-filtro-cliente','mid-filtro-tipo'].forEach(id=>{
+ $(id).addEventListener('input',renderMidias);$(id).addEventListener('change',renderMidias);
+});
+$('mid-file').onchange=e=>{
+ const f=e.target.files[0];if(!f)return;
+ const r=new FileReader();
+ r.onload=()=>{midiaNova={type:f.type.startsWith('video')?'video':'photo',src:r.result};
+  $('mid-preview').classList.toggle('hidden',midiaNova.type!=='photo');
+  $('mid-preview-v').classList.toggle('hidden',midiaNova.type!=='video');
+  if(midiaNova.type==='photo')$('mid-preview').src=midiaNova.src;else $('mid-preview-v').src=midiaNova.src;
+  if(!$('mid-titulo').value)$('mid-titulo').value=f.name.replace(/\.[^.]+$/,'');};
+ r.readAsDataURL(f);
+};
+$('mid-salvar').onclick=()=>{
+ const err=$('mid-err'),ok=$('mid-ok');
+ const clienteId=$('mid-cliente').value,titulo=$('mid-titulo').value.trim();
+ if(!clienteId){err.textContent='Cadastre um cliente primeiro, aqui em cima.';err.classList.remove('hidden');return}
+ if(!midiaNova){err.textContent='Escolha a foto ou o vídeo primeiro.';err.classList.remove('hidden');return}
+ if(!titulo){err.textContent='Dê um título para achar essa mídia depois.';err.classList.remove('hidden');return}
+ err.classList.add('hidden');
+ const cli=load(CLI,[]).find(x=>x.id===clienteId);
+ const lista=load(MID,[]);
+ lista.unshift({id:'mid'+Date.now(),clienteId,clienteNome:cli?cli.nome:'',titulo,tags:$('mid-tags').value.trim(),type:midiaNova.type,src:midiaNova.src});
+ if(!save(MID,lista)){err.textContent='Arquivo grande demais para guardar neste aparelho. Tente uma versão menor.';err.classList.remove('hidden');return}
+ midiaNova=null;$('mid-file').value='';$('mid-titulo').value='';$('mid-tags').value='';
+ $('mid-preview').classList.add('hidden');$('mid-preview-v').classList.add('hidden');
+ ok.textContent='Mídia guardada ✓ Já dá para publicar na vitrine ou anexar a um conteúdo.';ok.classList.remove('hidden');
+ renderMidias();
+};
+window.excluirMidia=id=>{
+ const m=load(MID,[]).find(x=>x.id===id);if(!m)return;
+ if(!confirm('Excluir "'+m.titulo+'" da biblioteca?'))return;
+ save(MID,load(MID,[]).filter(x=>x.id!==id));renderMidias();
+};
+window.publicarMidia=id=>{
+ const m=load(MID,[]).find(x=>x.id===id);if(!m)return;
+ if(!confirm('Publicar "'+m.titulo+'" na vitrine da página?'))return;
+ const posts=load(KEY,[]);
+ posts.unshift({id:'p'+Date.now(),type:m.type,src:m.src,client:nomeClienteMidia(m),caption:m.titulo,when:'agora'});
+ if(!save(KEY,posts)){alert('Não coube neste aparelho. Tente uma mídia menor.');return}
+ renderMine();alert('Publicado na vitrine ✓');
+};
+
+/* ---- Relatório mensal imprimível ---- */
+function renderRelatorio(){
+ const el=$('relatorio');if(!el)return;
+ const mesEl=$('rel-mes');
+ if(!mesEl.value)mesEl.value=new Date().toISOString().slice(0,7);
+ const mes=mesEl.value,fc=$('rel-cliente').value;
+ const aprov=load(APR,{});
+ const lista=load(CON,[]).filter(c=>(c.data||'').slice(0,7)===mes&&(!fc||c.clienteId===fc))
+  .sort((a,b)=>(a.data||'').localeCompare(b.data||''));
+ const conta=st=>lista.filter(c=>c.status===st).length;
+ const aprovados=lista.filter(c=>aprov[c.id]&&aprov[c.id].status==='aprovado').length;
+ const ajustes=lista.filter(c=>aprov[c.id]&&aprov[c.id].status==='ajuste').length;
+ const formatos={};lista.forEach(c=>{const f=c.formato||'Conteúdo';formatos[f]=(formatos[f]||0)+1});
+ const nomeMes=new Date(mes+'-02T00:00:00').toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+ const cliNome=fc?(load(CLI,[]).find(x=>x.id===fc)||{}).nome:'todos os clientes';
+ el.innerHTML='<p style="margin-top:14px"><b>Agência Eleva — relatório de '+esc(nomeMes)+'</b><br><small style="color:var(--mut)">'+esc(cliNome||'')+' · gerado em '+new Date().toLocaleDateString('pt-BR')+'</small></p>'+
+ '<div class="rel-resumo">'+
+ '<div class="metric"><b>'+lista.length+'</b><span>conteúdos no mês</span></div>'+
+ '<div class="metric light"><b>'+conta('publicado')+'</b><span>publicados</span></div>'+
+ '<div class="metric light"><b>'+conta('agendado')+'</b><span>agendados</span></div>'+
+ '<div class="metric light"><b>'+conta('rascunho')+'</b><span>rascunhos</span></div></div>'+
+ '<p><b>Aprovações do cliente:</b> '+aprovados+' aprovado(s) · '+ajustes+' ajuste(s) pedido(s)'+
+ (Object.keys(formatos).length?' &nbsp;·&nbsp; <b>Formatos:</b> '+Object.entries(formatos).map(([f,n])=>esc(f)+' ('+n+')').join(', '):'')+'</p>'+
+ (lista.length?'<table class="rel-tabela"><thead><tr><th>Data</th><th>Conteúdo</th><th>Cliente</th><th>Formato</th><th>Status</th><th>Aprovação</th></tr></thead><tbody>'+
+  lista.map(c=>{const ap=aprov[c.id];return '<tr><td>'+dataBR(c.data)+'</td><td>'+esc(c.titulo)+'</td><td>'+esc(nomeCliente(c))+'</td><td>'+esc(c.formato||'')+'</td><td>'+STATUS[c.status]+'</td><td>'+(ap?(ap.status==='aprovado'?'✓ Aprovado':'✎ Ajuste pedido'):'—')+'</td></tr>'}).join('')+
+  '</tbody></table>'
+ :'<p class="empty" style="margin-top:12px">Nenhum conteúdo com data neste mês. Cadastre conteúdos com data prevista e o relatório se monta sozinho.</p>');
+}
+$('rel-mes').addEventListener('change',renderRelatorio);
+$('rel-cliente').addEventListener('change',renderRelatorio);
+$('rel-imprimir').onclick=()=>window.print();
 
 /* ---- Vitrine viva (como já era) ---- */
 $('file').onchange=e=>{

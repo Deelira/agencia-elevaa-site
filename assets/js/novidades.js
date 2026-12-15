@@ -2,6 +2,13 @@
 // com id novo e único, data, título, texto simples e comoUsar.
 window.ELEVA_NOVIDADES = [
   {
+    id: "aprovacao-calendario-midia-relatorio-2026-12-15",
+    data: "15/12/2026",
+    titulo: "Aprovação do cliente, calendário, biblioteca e relatório ✅",
+    texto: "Seu painel ganhou quatro coisas novas: link de aprovação para o cliente aprovar ou pedir ajuste sem login, calendário editorial visual do mês, biblioteca de mídia separada por cliente (foto e vídeo, com busca e etiqueta) e relatório mensal simples para imprimir ou salvar em PDF e mostrar ao cliente.",
+    comoUsar: "Num conteúdo, toque em “Link de aprovação”, copie e mande para o cliente. O calendário fica logo abaixo dos conteúdos; a biblioteca guarda as mídias por cliente e publica na vitrine com um toque; no relatório, escolha o mês e toque em Imprimir / PDF."
+  },
+  {
     id: "dashboard-clientes-conteudos-2026-12-14",
     data: "14/12/2026",
     titulo: "Seu painel virou central da agência 📊",

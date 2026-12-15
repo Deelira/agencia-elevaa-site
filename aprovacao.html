@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aprovação de conteúdo — Agência Eleva</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f6f4;--card:#ffffff;--ink:#111111;--mut:#5c5c5c;--line:rgba(0,0,0,.14)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding:22px 16px 48px}
+.wrap{max-width:620px;margin:0 auto}
+.logo{font-family:Sora,sans-serif;font-weight:800;font-size:1.35rem;text-align:center}
+.logo small{display:block;font-family:Inter;font-weight:500;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;margin-top:22px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.78rem;color:var(--mut);margin-bottom:14px}
+h1{font-family:Sora,sans-serif;font-size:clamp(1.5rem,5vw,2rem);line-height:1.15;margin-bottom:8px}
+.meta{color:var(--mut);font-size:.93rem}
+.media{margin:20px 0;border-radius:16px;overflow:hidden;background:#111;aspect-ratio:4/5;display:grid;place-items:center;color:#fff;text-align:center;padding:24px}
+.media img,.media video{width:100%;height:100%;object-fit:cover;display:block}
+.media small{color:#cfcfcf;display:block;margin-top:8px}
+.legenda{background:#f6f6f4;border-radius:14px;padding:16px;margin:18px 0;white-space:pre-wrap}
+.legenda b{display:block;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+label{display:block;font-size:.88rem;color:var(--mut);margin:18px 0 6px}
+textarea{width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);font:inherit}
+.acoes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.btn{display:inline-block;text-align:center;background:#111;color:#fff;font-weight:700;padding:15px 18px;border-radius:999px;border:1px solid #111;cursor:pointer;font:inherit;font-size:1rem}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.largo{width:100%;margin-top:12px}
+.status{border-radius:14px;padding:16px;margin-top:20px;text-align:center;font-weight:600}
+.status.aprovado{background:#e6f4ea;color:#137333}
+.status.ajuste{background:#fce8e6;color:#b3261e}
+.erro{color:#b3261e;margin-top:12px}
+.nota{color:var(--mut);font-size:.88rem;text-align:center;margin-top:18px}
+.hidden{display:none}
+@media(max-width:480px){.acoes{grid-template-columns:1fr}.card{padding:22px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="logo">ELEVA.<small>Agência de Marketing</small></div>
+
+<div class="card" id="card">
+<span class="tag">Aprovação de conteúdo · sem login</span>
+<div id="conteudo"></div>
+<div id="decisao">
+<label for="ajuste">Quer algum ajuste? Escreve aqui o que você quer mudar (só precisa se for pedir ajuste):</label>
+<textarea id="ajuste" rows="3" placeholder="Ex.: troca a foto de capa, muda a legenda..."></textarea>
+<p class="erro hidden" id="erro"></p>
+<div class="acoes">
+<button class="btn" id="aprovar" type="button">✓ Aprovar</button>
+<button class="btn ghost" id="pedir" type="button">✎ Pedir ajuste</button>
+</div>
+</div>
+<div id="resultado" class="hidden">
+<div class="status" id="status"></div>
+<button class="btn largo" id="copiar-resposta" type="button">Copiar minha resposta</button>
+<button class="btn ghost largo" id="compartilhar" type="button">Enviar resposta</button>
+<button class="btn ghost largo" id="mudar" type="button">Mudar minha decisão</button>
+</div>
+</div>
+<p class="nota">Sua decisão fica guardada neste aparelho. Copie a resposta e cole no WhatsApp da agência para ela saber na hora.</p>
+</div>
+
+<script>
+const APR='eleva_aprovacoes_v1', MID='eleva_midias_v1';
+const $=id=>document.getElementById(id);
+function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dataBR(iso){if(!iso)return '';const p=iso.split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:iso}
+let dados=null;
+try{
+ const b64=location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/');
+ dados=JSON.parse(decodeURIComponent(escape(atob(b64))));
+}catch(e){dados=null}
+
+if(!dados||!dados.id){
+ $('conteudo').innerHTML='<h1>Link incompleto</h1><p class="meta">Este link de aprovação não trouxe o conteúdo. Pede para a agência te mandar o link de novo, tá?</p>';
+ $('decisao').classList.add('hidden');
+}else{
+ let mediaHtml='';
+ if(dados.midiaId){
+  const m=load(MID,[]).find(x=>x.id===dados.midiaId);
+  if(m)mediaHtml='<div class="media">'+(m.type==='video'
+    ?'<video src="'+m.src+'" controls playsinline></video>'
+    :'<img src="'+m.src+'" alt="'+esc(m.titulo)+'">')+'</div>';
+ }
+ if(!mediaHtml)mediaHtml='<div class="media"><div><b>'+esc(dados.formato||'Conteúdo')+'</b><small>A prévia da mídia é enviada pela agência junto com este link.</small></div></div>';
+ $('conteudo').innerHTML=
+  '<p class="meta">'+esc(dados.cliente||'')+'</p>'+
+  '<h1>'+esc(dados.titulo||'Conteúdo para aprovação')+'</h1>'+
+  '<p class="meta">'+esc([dados.formato,dados.data&&('previsto para '+dataBR(dados.data))].filter(Boolean).join(' · '))+'</p>'+
+  mediaHtml+
+  (dados.nota?'<div class="legenda"><b>Legenda / observação</b>'+esc(dados.nota)+'</div>':'')+
+  '<p class="meta">Confere com calma: se estiver do seu jeito, aprova. Se quiser mudar alguma coisa, escreve o ajuste e toca em “Pedir ajuste”.</p>';
+ const existente=load(APR,{})[dados.id];
+ if(existente)mostrarResultado(existente);
+}
+function decidir(status){
+ const nota=$('ajuste').value.trim();
+ if(status==='ajuste'&&!nota){
+  $('erro').textContent='Escreve rapidinho o que você quer ajustar, para a agência saber o que mudar.';
+  $('erro').classList.remove('hidden');$('ajuste').focus();return;
+ }
+ $('erro').classList.add('hidden');
+ const registro={status,nota:status==='ajuste'?nota:'',titulo:dados.titulo,cliente:dados.cliente,
+  quando:new Date().toLocaleString('pt-BR')};
+ const aprov=load(APR,{});aprov[dados.id]=registro;
+ try{localStorage.setItem(APR,JSON.stringify(aprov))}catch(e){}
+ mostrarResultado(registro);
+}
+function respostaTexto(r){
+ return r.status==='aprovado'
+  ?'Oi! Aprovei o conteúdo "'+dados.titulo+'" ✓ Pode publicar.'
+  :'Oi! Sobre o conteúdo "'+dados.titulo+'", quero um ajuste: '+r.nota;
+}
+function mostrarResultado(r){
+ $('decisao').classList.add('hidden');
+ $('resultado').classList.remove('hidden');
+ const st=$('status');
+ st.className='status '+r.status;
+ st.textContent=r.status==='aprovado'
+  ?'✓ Você aprovou este conteúdo. Obrigada pela confiança!'
+  :'✎ Ajuste pedido: "'+r.nota+'"';
+ $('copiar-resposta').onclick=()=>{
+  const t=respostaTexto(r);
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+   navigator.clipboard.writeText(t).then(()=>$('copiar-resposta').textContent='Resposta copiada ✓ — cola no WhatsApp');
+  else prompt('Copie sua resposta:',t);
+ };
+ $('compartilhar').onclick=()=>{
+  const t=respostaTexto(r);
+  if(navigator.share)navigator.share({title:'Aprovação de conteúdo — Agência Eleva',text:t}).catch(()=>{});
+  else if(navigator.clipboard&&navigator.clipboard.writeText)
+   navigator.clipboard.writeText(t).then(()=>$('compartilhar').textContent='Resposta copiada ✓ — cola onde quiser');
+ };
+ $('mudar').onclick=()=>{
+  $('resultado').classList.add('hidden');
+  $('decisao').classList.remove('hidden');
+  if(r.nota)$('ajuste').value=r.nota;
+ };
+ $('resultado').scrollIntoView({behavior:'smooth',block:'center'});
+}
+$('aprovar').onclick=()=>decidir('aprovado');
+$('pedir').onclick=()=>decidir('ajuste');
+</script>
+</body>
+</html>
